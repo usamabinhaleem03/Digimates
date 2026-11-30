@@ -38,6 +38,12 @@ import {
   Wrench,
   Headset,
   Sparkles,
+  LogIn,
+  Lock,
+  FolderOpen,
+  ChartColumn,
+  LifeBuoy,
+  SquareKanban,
 } from 'lucide-react'
 import LogoMark from './Logo'
 import { Reveal, SplitText, TiltCard, SectionHead, Magnetic, ease } from './motion-utils'
@@ -557,6 +563,117 @@ export function Offer() {
             )
           })}
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* =========================================================
+   Digimates Portal (client login)
+   ========================================================= */
+// TODO: replace with the live portal address once it is deployed.
+const PORTAL_URL = '#'
+const PORTAL_ICONS = [SquareKanban, FolderOpen, ChartColumn, LifeBuoy]
+const PORTAL_BARS = [38, 62, 48, 80, 66, 92, 74]
+
+export function Portal() {
+  const { t, lang } = useLang()
+  const p = t.portal
+  return (
+    <section className="section portal" id="portal">
+      <div className="container portal-inner">
+        <div className="portal-copy">
+          <SectionHead key={lang} eyebrow={p.eyebrow} title={p.title} gradientWords={p.gradientWords} text={p.text} />
+          <div className="portal-features">
+            {p.features.map((f, i) => {
+              const Icon = PORTAL_ICONS[i]
+              return (
+                <Reveal key={f.title} delay={0.1 + i * 0.08} y={24} className="portal-feature">
+                  <span className="portal-feature-ic">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <b>{f.title}</b>
+                    <small>{f.text}</small>
+                  </div>
+                </Reveal>
+              )
+            })}
+          </div>
+          <Reveal delay={0.4} y={20} className="portal-cta">
+            <motion.a
+              href={PORTAL_URL}
+              className="btn btn-primary"
+              target={PORTAL_URL.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              whileTap={{ scale: 0.95 }}
+            >
+              <LogIn size={17} /> <span>{p.login}</span>
+            </motion.a>
+            <span className="portal-note">
+              <Lock size={13} /> {p.note}
+            </span>
+          </Reveal>
+        </div>
+
+        <motion.div
+          className="portal-preview"
+          initial={{ opacity: 0, y: 60, rotateX: 12 }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 1, ease }}
+          style={{ transformPerspective: 1200 }}
+          aria-hidden="true"
+        >
+          <div className="pp-bar">
+            <span /> <span /> <span />
+            <div className="pp-url">
+              <Lock size={11} /> portal · digimates
+            </div>
+          </div>
+          <div className="pp-body">
+            <aside className="pp-side">
+              <LogoMark size={26} />
+              {PORTAL_ICONS.map((Icon, i) => (
+                <span key={i} className={`pp-nav${i === 0 ? ' active' : ''}`}>
+                  <Icon size={15} />
+                </span>
+              ))}
+            </aside>
+            <div className="pp-main">
+              <div className="pp-title">{p.preview.title}</div>
+              <div className="pp-kpis">
+                {p.preview.kpis.map((k) => (
+                  <div key={k.label} className="pp-kpi">
+                    <strong>{k.value}</strong>
+                    <small>{k.label}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="pp-chart">
+                <small>{p.preview.chart}</small>
+                <div className="pp-bars">
+                  {PORTAL_BARS.map((h, i) => (
+                    <motion.span
+                      key={i}
+                      initial={{ height: 0 }}
+                      whileInView={{ height: `${h}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.4 + i * 0.07, ease }}
+                    />
+                  ))}
+                </div>
+              </div>
+              <ul className="pp-tasks">
+                {p.preview.tasks.map((task, i) => (
+                  <li key={task}>
+                    <span className={`pp-dot pp-dot-${i}`} /> {task}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

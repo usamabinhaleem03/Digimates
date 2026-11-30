@@ -12,7 +12,7 @@ import {
   Process,
   TechStack,
   Offer,
-  Testimonials,
+  Portal,
   CtaBand,
   Contact,
   Footer,
@@ -48,7 +48,8 @@ export default function App() {
           <Process />
           <TechStack />
           <Offer />
-          <Testimonials />
+          <Portal />
+          {/* Testimonials hidden at the client's request until real reviews are available */}
           <CtaBand />
           <Contact />
         </main>

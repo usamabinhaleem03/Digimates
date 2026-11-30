@@ -7,7 +7,7 @@ import { ease } from './motion-utils'
 import { useLang } from '../i18n'
 import { LANGS } from '../content'
 
-export const NAV_IDS = ['about', 'services', 'areas', 'tech', 'offer', 'contact']
+export const NAV_IDS = ['about', 'services', 'areas', 'tech', 'offer', 'portal', 'contact']
 
 function LangSwitch({ className = '' }) {
   const { lang, setLang, t } = useLang()
