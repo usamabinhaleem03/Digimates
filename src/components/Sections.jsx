@@ -40,10 +40,9 @@ import {
   Sparkles,
   LogIn,
   Lock,
-  FolderOpen,
   ChartColumn,
-  LifeBuoy,
-  SquareKanban,
+  MailCheck,
+  FileStack,
 } from 'lucide-react'
 import LogoMark from './Logo'
 import { Reveal, SplitText, TiltCard, SectionHead, Magnetic, ease } from './motion-utils'
@@ -571,9 +570,9 @@ export function Offer() {
 /* =========================================================
    Digimates Portal (client login)
    ========================================================= */
-// TODO: replace with the live portal address once it is deployed.
-const PORTAL_URL = '#'
-const PORTAL_ICONS = [SquareKanban, FolderOpen, ChartColumn, LifeBuoy]
+// Digimates Data-Plattform (master data console)
+const PORTAL_URL = 'http://72.62.41.118:8080'
+const PORTAL_ICONS = [MailCheck, FileStack, ShieldCheck, ChartColumn]
 const PORTAL_BARS = [38, 62, 48, 80, 66, 92, 74]
 
 export function Portal() {
